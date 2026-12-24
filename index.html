@@ -1,387 +1,341 @@
 <!DOCTYPE html>
 <html lang="pt-PT">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0b0b0d" />
-  <title>Kubo Touch • The Legend of Zelda: Ocarina of Time (N64)</title>
-  <style>
-    :root {
-      --bg: #0b0b0d;
-      --panel: #141418;
-      --border: rgba(212, 175, 55, 0.28);
-      --gold: #d4af37;
-      --gold-soft: rgba(212, 175, 55, 0.14);
-      --text: #f3f3f6;
-      --muted: #a6a6b3;
-      --danger: #ff5c5c;
-    }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>The Legend of Zelda: Ocarina of Time — Kubo Touch</title>
 
+  <style>
     * {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
     }
 
     html, body {
-      min-height: 100%;
-      background:
-        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.12), transparent 55%),
-        var(--bg);
-      color: var(--text);
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      -webkit-font-smoothing: antialiased;
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: #090b0d;
+      color: #f4f6f8;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      overflow-x: hidden;
     }
 
-    .wrap {
-      width: min(1040px, 100%);
+    .page-shell {
+      max-width: 960px;
       margin: 0 auto;
-      padding: 20px 14px 32px;
+      padding: 16px;
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
 
-    header {
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .kicker {
-      font-size: 0.75rem;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--gold);
-      font-weight: 700;
-    }
-
-    h1 {
-      font-size: clamp(1.5rem, 3.6vw, 2.3rem);
-      font-weight: 800;
-      letter-spacing: 0.02em;
-    }
-
-    .subtitle {
-      font-size: 0.92rem;
-      color: var(--muted);
-    }
-
-    /* Cartão 3D interativo da capa */
-    .cover-stage {
-      display: flex;
-      justify-content: center;
-      perspective: 1100px;
-    }
-
-    .cover-card {
-      position: relative;
-      width: min(440px, 100%);
+    .hero-card {
+      background: #12161a;
+      border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 16px;
       overflow: hidden;
-      border: 1px solid var(--border);
-      background: var(--panel);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
-      transform-style: preserve-3d;
-      transition: transform 0.18s ease-out;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
     }
 
-    .cover-card img {
-      display: block;
+    .hero-cover {
       width: 100%;
-      height: 220px;
+      max-height: 280px;
       object-fit: cover;
+      display: block;
     }
 
-    .cover-gloss {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: radial-gradient(
-        circle at var(--gx, 50%) var(--gy, 20%),
-        rgba(255, 255, 255, 0.26),
-        transparent 52%
-      );
-      opacity: 0.75;
-    }
-
-    .cover-meta {
+    .hero-meta {
+      width: 100%;
       padding: 12px 16px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      background: linear-gradient(180deg, rgba(20, 20, 24, 0.92), #0f0f13);
-      border-top: 1px solid var(--border);
-      font-size: 0.85rem;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: #b7c0c8;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
     }
 
-    .cover-meta strong {
-      color: var(--gold);
-      font-weight: 700;
+    .hero-meta strong {
+      color: #fff;
+      font-weight: 600;
     }
 
-    /* Área do emulador */
-    .emu-box {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      min-height: 360px;
+    .stage-card {
+      background: #000;
+      border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 16px;
       overflow: hidden;
-      border: 1px solid var(--border);
-      background: #050507;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+      display: flex;
+      flex-direction: column;
     }
 
-    .emu-topbar {
+    .stage-bar {
+      padding: 10px 16px;
+      background: #12161a;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      padding: 10px 14px;
-      background: rgba(18, 18, 23, 0.95);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      font-size: 0.78rem;
-      letter-spacing: 0.08em;
+      justify-content: space-between;
+      font-size: 12px;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: var(--muted);
+      color: #9aa5b1;
+    }
+
+    #game-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      min-height: 260px;
+      background: #000;
     }
 
     #game {
       width: 100%;
-      height: calc(100% - 39px);
+      height: 100%;
     }
 
-    .status-overlay {
+    .start-overlay {
       position: absolute;
-      inset: 39px 0 0 0;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(16, 22, 28, 0.72), rgba(0, 0, 0, 0.92));
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 12px;
-      padding: 20px;
+      padding: 24px;
       text-align: center;
-      background: rgba(6, 6, 9, 0.92);
-      z-index: 20;
+      gap: 14px;
+      z-index: 10;
     }
 
-    .status-overlay.hidden {
-      display: none;
+    .start-overlay h1 {
+      margin: 0;
+      font-size: 20px;
+      color: #ffca28;
     }
 
-    .status-msg {
-      font-size: 0.98rem;
-      color: var(--text);
-      max-width: 520px;
-      line-height: 1.45;
-    }
-
-    .status-msg.error {
-      color: var(--danger);
-      font-weight: 600;
-    }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      justify-content: center;
-      margin-top: 4px;
-    }
-
-    button, .file-btn {
-      appearance: none;
-      border: 1px solid var(--border);
-      background: var(--gold-soft);
-      color: var(--text);
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-size: 0.88rem;
-      font-weight: 600;
+    .start-btn {
+      border: 0;
+      border-radius: 12px;
+      padding: 15px 24px;
+      min-width: 220px;
+      min-height: 52px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+      background: #159957;
       cursor: pointer;
-      transition: background 0.15s ease, transform 0.12s ease;
+      touch-action: manipulation;
     }
 
-    button:hover, .file-btn:hover {
-      background: rgba(212, 175, 55, 0.25);
+    .start-btn:disabled {
+      opacity: 0.7;
+      cursor: wait;
     }
 
-    button:active, .file-btn:active {
-      transform: scale(0.98);
-    }
-
-    input[type="file"] {
+    #status-msg {
+      font-size: 13px;
+      color: #ff6b6b;
+      max-width: 420px;
       display: none;
     }
 
-    footer {
+    .footer-note {
       text-align: center;
-      color: var(--muted);
-      font-size: 0.82rem;
+      font-size: 12px;
       line-height: 1.5;
+      color: #8f9ba6;
+      padding: 4px 8px 16px;
     }
 
-    footer .brand {
+    .footer-note .brand {
       margin-top: 6px;
-      font-size: 0.72rem;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: rgba(212, 175, 55, 0.75);
+      color: #cfd8e0;
+      font-weight: 600;
+    }
+
+    /* Modo imersivo: tela inteira no telemóvel ao jogar */
+    body.playing {
+      overflow: hidden;
+      background: #000;
+      touch-action: none;
+    }
+
+    body.playing .page-shell {
+      max-width: none;
+      padding: 0;
+      margin: 0;
+      gap: 0;
+    }
+
+    body.playing .hero-card,
+    body.playing .stage-bar,
+    body.playing .footer-note,
+    body.playing .start-overlay {
+      display: none !important;
+    }
+
+    body.playing .stage-card {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      border: 0;
+      border-radius: 0;
+      z-index: 9999;
+    }
+
+    body.playing #game-wrap {
+      width: 100%;
+      height: 100%;
+      aspect-ratio: auto;
+      min-height: 0;
+    }
+
+    .ejs_gamepad {
+      opacity: 0.78 !important;
     }
   </style>
 </head>
+
 <body>
-  <main class="wrap">
-    <header>
-      <div class="kicker">Kubo Touch • Nintendo 64</div>
-      <h1>The Legend of Zelda</h1>
-      <p class="subtitle">Ocarina of Time</p>
-    </header>
-
-    <section class="cover-stage">
-      <div class="cover-card" id="coverCard">
-        <img src="./zelda-cover.webp" alt="Capa The Legend of Zelda: Ocarina of Time para Nintendo 64" />
-        <div class="cover-gloss"></div>
-        <div class="cover-meta">
-          <span>Capa oficial</span>
-          <strong>N64 • Cartucho NFC</strong>
-        </div>
+  <div class="page-shell">
+    <section class="hero-card">
+      <img
+        class="hero-cover"
+        src="zelda-cover.webp"
+        alt="Capa oficial de The Legend of Zelda: Ocarina of Time"
+        onerror="this.style.display='none';">
+      <div class="hero-meta">
+        <span><strong>Capa oficial</strong></span>
+        <span>N64 • Cartucho NFC</span>
       </div>
     </section>
 
-    <section class="emu-box" aria-label="Tela do jogo">
-      <div class="emu-topbar">
+    <section class="stage-card">
+      <div class="stage-bar">
         <span>Tela do jogo</span>
-        <span id="statusBadge">A verificar ROM…</span>
+        <span id="stage-state">A aguardar início</span>
       </div>
 
-      <div id="game"></div>
+      <div id="game-wrap">
+        <div id="game"></div>
 
-      <div class="status-overlay" id="overlay">
-        <p class="status-msg" id="statusMsg">A preparar o emulador e a ROM…</p>
-        <div class="actions">
-          <button type="button" id="retryBtn">Tentar novamente</button>
-          <label class="file-btn" for="localRomInput">Carregar ROM local (.z64 / .n64 / .7z)</label>
-          <input type="file" id="localRomInput" accept=".z64,.n64,.v64,.7z,.zip" />
+        <div class="start-overlay" id="start-overlay">
+          <h1>The Legend of Zelda: Ocarina of Time</h1>
+          <button class="start-btn" id="play-btn" type="button">▶ Jogar agora</button>
+          <div id="status-msg"></div>
         </div>
       </div>
     </section>
 
-    <footer>
-      <p>
-        <strong>Controlos:</strong> utilize os comandos virtuais exibidos no ecrã ou ligue um comando Bluetooth compatível. Para melhor desempenho, feche outros separadores e mantenha o navegador atualizado.
-      </p>
-      <div class="brand">Kubo Touch • Experiência Retrô</div>
+    <footer class="footer-note">
+      Controlos: utilize os comandos virtuais exibidos no ecrã ou ligue um comando Bluetooth compatível. Para melhor desempenho, feche outros separadores e mantenha o navegador atualizado.
+      <div class="brand">Kubo Touch • Experiência retrô</div>
     </footer>
-  </main>
+  </div>
 
   <script>
-    (function () {
-      const ROM_FILENAME = "zelda-ocarina-of-time.7z";
-      const overlay = document.getElementById("overlay");
-      const statusMsg = document.getElementById("statusMsg");
-      const statusBadge = document.getElementById("statusBadge");
-      const retryBtn = document.getElementById("retryBtn");
-      const localRomInput = document.getElementById("localRomInput");
-      const coverCard = document.getElementById("coverCard");
+    const ROM_URL = "zelda-ocarina-of-time.7z";
 
-      let emulatorStarted = false;
+    const playBtn = document.getElementById("play-btn");
+    const statusMsg = document.getElementById("status-msg");
+    const stageState = document.getElementById("stage-state");
 
-      // Efeito 3D suave na capa
-      coverCard.addEventListener("pointermove", (e) => {
-        const rect = coverCard.getBoundingClientRect();
-        const x = (e.clientX - rect.left) / rect.width;
-        const y = (e.clientY - rect.top) / rect.height;
-        const rotY = (x - 0.5) * 14;
-        const rotX = (0.5 - y) * 12;
-        coverCard.style.transform = `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
-        coverCard.style.setProperty("--gx", `${(x * 100).toFixed(1)}%`);
-        coverCard.style.setProperty("--gy", `${(y * 100).toFixed(1)}%`);
-      });
+    let isStarting = false;
+    let loaderInjected = false;
 
-      coverCard.addEventListener("pointerleave", () => {
-        coverCard.style.transform = "rotateX(0deg) rotateY(0deg)";
-        coverCard.style.setProperty("--gx", "50%");
-        coverCard.style.setProperty("--gy", "20%");
-      });
+    const showError = (msg) => {
+      isStarting = false;
+      document.body.classList.remove("playing");
+      stageState.textContent = "Erro ao iniciar";
+      statusMsg.textContent = msg;
+      statusMsg.style.display = "block";
+      playBtn.disabled = false;
+      playBtn.textContent = "▶ Tentar novamente";
+    };
 
-      function setStatus(message, badge, isError = false) {
-        statusMsg.textContent = message;
-        statusMsg.classList.toggle("error", isError);
-        statusBadge.textContent = badge;
-        overlay.classList.remove("hidden");
-      }
-
-      function launchEmulatorJS(gameUrl) {
-        if (emulatorStarted) {
-          window.location.reload();
-          return;
+    const requestImmersiveScreen = async () => {
+      try {
+        if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
+          await document.documentElement.requestFullscreen();
         }
-        emulatorStarted = true;
-
-        statusBadge.textContent = "A iniciar jogo…";
-        overlay.classList.add("hidden");
-
-        window.EJS_player = "#game";
-        window.EJS_core = "n64";
-        window.EJS_gameName = "The Legend of Zelda - Ocarina of Time";
-        window.EJS_color = "#d4af37";
-        window.EJS_language = "pt-PT";
-        window.EJS_startOnLoaded = true;
-        window.EJS_pathtodata = "https://cdn.emulatorjs.org/stable/data/";
-        window.EJS_gameUrl = gameUrl;
-
-        const script = document.createElement("script");
-        script.src = "https://cdn.emulatorjs.org/stable/data/loader.js";
-        script.async = true;
-        script.onerror = () => {
-          emulatorStarted = false;
-          setStatus(
-            "Falha ao carregar o loader do EmulatorJS. Verifique a ligação ou bloqueadores de conteúdo.",
-            "Erro de rede",
-            true
-          );
-        };
-        document.body.appendChild(script);
+      } catch (_) {
+        // Alguns navegadores móveis bloqueiam fullscreen fora de gestos diretos
       }
 
-      async function checkAndBootRemoteRom() {
-        setStatus("A verificar disponibilidade da ROM no GitHub Pages…", "A verificar…", false);
-        const cacheBustUrl = `./${ROM_FILENAME}?v=${Date.now()}`;
-
-        try {
-          // Testa se o ficheiro existe e responde OK antes de passar ao EmulatorJS
-          const res = await fetch(cacheBustUrl, { method: "GET", cache: "no-store" });
-          if (!res.ok) {
-            throw new Error(`HTTP ${res.status}`);
-          }
-          launchEmulatorJS(cacheBustUrl);
-        } catch (err) {
-          setStatus(
-            `Erro de rede ao aceder a "${ROM_FILENAME}" (${err.message || "falha de ligação"}). O ficheiro pode ainda estar a propagar no CDN, ser rejeitado pelo formato .7z ou exigir carregamento local.`,
-            "Erro de rede",
-            true
-          );
+      try {
+        if (screen.orientation && screen.orientation.lock) {
+          await screen.orientation.lock("landscape");
         }
+      } catch (_) {
+        // Ignora caso o navegador não permita bloquear orientação
       }
+    };
 
-      retryBtn.addEventListener("click", () => {
-        emulatorStarted = false;
-        checkAndBootRemoteRom();
-      });
+    const startGame = async () => {
+      if (isStarting) return;
+      isStarting = true;
 
-      localRomInput.addEventListener("change", (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const blobUrl = URL.createObjectURL(file);
-        emulatorStarted = false;
-        launchEmulatorJS(blobUrl);
-      });
+      statusMsg.style.display = "none";
+      stageState.textContent = "A iniciar jogo...";
+      playBtn.disabled = true;
+      playBtn.textContent = "A carregar...";
 
-      checkAndBootRemoteRom();
-    })();
+      document.body.classList.add("playing");
+      await requestImmersiveScreen();
+
+      window.EJS_player = "#game";
+      window.EJS_core = "n64";
+      window.EJS_gameName = "The Legend of Zelda: Ocarina of Time";
+      window.EJS_color = "#159957";
+
+      window.EJS_pathtodata = "https://cdn.emulatorjs.org/stable/data/";
+      window.EJS_gameUrl = encodeURI(ROM_URL);
+
+      window.EJS_startOnLoaded = true;
+      window.EJS_fullscreenOnLoaded = true;
+      window.EJS_browserMode = "mobile";
+      window.EJS_controlScheme = "n64";
+      window.EJS_virtualGamepad = true;
+      window.EJS_smooth = false;
+      window.EJS_threads = false;
+
+      window.EJS_settings = {
+        virtualGamepadTransparency: 0.75,
+        analogueSensibility: 1.2
+      };
+
+      if (loaderInjected) {
+        window.location.reload();
+        return;
+      }
+      loaderInjected = true;
+
+      const loader = document.createElement("script");
+      loader.src = "https://cdn.emulatorjs.org/stable/data/loader.js";
+      loader.async = true;
+      loader.onerror = () => {
+        loaderInjected = false;
+        showError("Falha ao carregar o EmulatorJS a partir do CDN.");
+      };
+
+      document.body.appendChild(loader);
+    };
+
+    playBtn.addEventListener("click", startGame);
   </script>
 </body>
 </html>
